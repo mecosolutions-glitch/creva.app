@@ -3,158 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CREVA – Create Smarter</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Meco Solutions</title>
 
-  <!-- Firebase Compat Scripts -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- HERO SECTION -->
-  <header class="hero">
-      <h1>✨ CREVA — Create Smarter, Faster.</h1>
-      <p>Your AI-powered mini creative studio for content ideas, captions, blog drafts & social posts.</p>
-      <button id="joinBtn">👉 Join the Waitlist</button>
-  </header>
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="logo">Meco <span>Solutions</span></div>
 
-  <!-- FEATURES -->
-  <section class="features">
-      <h2>Why Creators Love CREVA</h2>
-      <div class="feature-grid">
-          <div class="feature-card">⚡ Instant Content Ideas</div>
-          <div class="feature-card">✍ AI Captions & Blog Drafts</div>
-          <div class="feature-card">📊 Social Media Strategy</div>
-          <div class="feature-card">🚀 Grow Faster With AI</div>
-      </div>
-  </section>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#courses">Courses</a>
+    <a href="#pricing">Programs</a>
+    <a href="#final-cta">Contact</a>
+  </nav>
 
-  <!-- HOW IT WORKS -->
-  <section class="how-it-works">
-      <h2>How CREVA Works</h2>
-      <div class="steps">
-          <div>1️⃣ Enter Your Topic</div>
-          <div>2️⃣ AI Generates Content</div>
-          <div>3️⃣ You Post & Grow</div>
-      </div>
-  </section>
+  <a class="btn primary" href="#waitlist">Join Waitlist</a>
+</header>
 
-  <!-- WHO IT’S FOR -->
-  <section class="who">
-      <h2>Who CREVA Is For</h2>
-      <p>Content creators, business owners, freelancers, students & brands.</p>
-  </section>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="tag">PREMIUM TECH EDUCATION</span>
 
-  <!-- FINAL CTA -->
-  <section class="final-cta">
-      <h2>Ready to Create Smarter?</h2>
-      <button id="joinBtn2">👉 Join the Waitlist</button>
-  </section>
+    <h1>
+      Build In-Demand Tech Skills<br />
+      & Secure Remote Opportunities
+    </h1>
 
-  <!-- POPUP WAITLIST MODAL -->
-  <div class="popup" id="popup">
-      <div class="popup-content glass">
-          <h2>Join the CREVA Waitlist 🚀</h2>
-          <p>Enter your email to get early access.</p>
+    <p>
+      Meco Solutions is a premium tech education and career guidance brand
+      helping ambitious individuals position themselves for global remote roles.
+    </p>
 
-          <input type="email" id="emailInput" placeholder="Enter your email" required>
-          <button id="submitEmail">Join Now</button>
 
-          <!-- SUCCESS MESSAGE -->
-          <p id="successMessage" class="success-msg" style="display:none;">✅ You're on the list!</p>
+    <div class="hero-btns">
+      <a href="#waitlist" class="btn primary">Apply for Program</a>
+      <a href="#services" class="btn secondary">Explore Services</a>
+    </div>
 
-          <span class="close" id="closePopup">Close</span>
-          <button id="exportEmails" style="margin-top: 10px; background: #00c49a;">⬇ Export Emails (CSV)</button>
-      </div>
+    <div class="stats">
+      <div><strong>500+</strong><span>Students Trained</span></div>
+      <div><strong>20+</strong><span>Tech Skills</span></div>
+      <div><strong>100%</strong><span>Remote-Ready</span></div>
+    </div>
   </div>
 
-  <!-- JAVASCRIPT -->
-  <script>
-    // --------------------------
-    // Firebase Config & Init
-    // --------------------------
-    const firebaseConfig = {
-      apiKey: "AIzaSyAUfvvzfbkLhk13nn2ZKIJTBqOsks0ymV8",
-      authDomain: "creva-c1468.firebaseapp.com",
-      projectId: "creva-c1468",
-      storageBucket: "creva-c1468.firebasestorage.app",
-      messagingSenderId: "860624460954",
-      appId: "1:860624460954:web:d3180d3657c1054973d323"
-    };
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e" alt="Student learning tech" />
+  </div>
+</section>
+<p>
+  Please fill out our survey using the 
+  <a href="https://forms.gle/KdnaCtd5PoDvQhWK9eferrer">Google Form link</a>.
+</p>
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+<!-- ================= SERVICES ================= -->
+<section id="services" class="features">
+  <div class="feature">💻 Remote Job Guidance</div>
+  <div class="feature">📚 Beginner-Friendly Training</div>
+  <div class="feature">🤝 Mentorship & Accountability</div>
+  <div class="feature">🚀 Career Growth Strategy</div>
+</section>
 
-    // --------------------------
-    // DOM Elements
-    // --------------------------
-    const joinBtn = document.getElementById("joinBtn");
-    const joinBtn2 = document.getElementById("joinBtn2");
-    const popup = document.getElementById("popup");
-    const closePopup = document.getElementById("closePopup");
-    const submitEmail = document.getElementById("submitEmail");
-    const emailInput = document.getElementById("emailInput");
-    const successMessage = document.getElementById("successMessage");
-    const exportEmailsBtn = document.getElementById("exportEmails");
+<!-- ================= COURSES ================= -->
+<section id="courses" class="courses">
+  <h2>Popular Learning Paths</h2>
 
-    // --------------------------
-    // Open & Close Popup
-    // --------------------------
-    function openPopup() { popup.style.display = "flex"; }
-    function closePopupFunc() { popup.style.display = "none"; successMessage.style.display = "none"; }
+  <div class="course-grid">
+    <div class="course-card">
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript & Real Projects</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+    </div>
+<div class="course-grid">
+    <div class="course-card">
+      <h3>Project Management</h3>
+      <p>Notion,Real Projects</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+    </div>
+<div class="course-grid">
+    <div class="course-card">
+      <h3>Software Development</h3>
+      <p>, Git, JavaScript & Real Projects</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+    </div>
 
-    joinBtn.addEventListener("click", openPopup);
-    joinBtn2.addEventListener("click", openPopup);
-    closePopup.addEventListener("click", closePopupFunc);
+    <div class="course-card">
+      <h3>UI/UX Design</h3>
+      <p>Figma, Design Systems & UX Thinking</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+    </div>
 
-    // --------------------------
-    // Save Email
-    // --------------------------
-    submitEmail.addEventListener("click", () => {
-      const email = emailInput.value.trim();
-      if (!email) { alert("Please enter your email."); return; }
+    <div class="course-card">
+      <h3>Graphic Design</h3>
+      <p>Branding, Visual Identity & Layouts</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+    </div>
 
-      // 1️⃣ Save to Firebase
-      db.collection("waitlist").add({
-        email: email,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      })
-      .then(() => {
-        console.log("Email saved to Firebase!");
-        successMessage.style.display = "block";
-        emailInput.value = "";
+    <div class="course-card">
+      <h3>Remote Job Prep</h3>
+      <p>CV, Portfolio, LinkedIn & Job Strategy</p>
+      <a href="#waitlist" class="btn secondary">Apply Now</a>
+      <div class="course-grid">
+    <div class="course-card">
+      <h3>More Tech Skills
+      <a href="#waitlist" class="btn secondary">And More</a>
+    </div>
 
-        setTimeout(() => { popup.style.display = "none"; successMessage.style.display = "none"; }, 2000);
-      })
-      .catch((error) => {
-        console.error("Error saving email:", error);
-        alert("❌ Failed to save email. Check console.");
-      });
+    </div>
+  </div>
+</section>
 
-      // 2️⃣ Save locally for CSV export
-      let emails = JSON.parse(localStorage.getItem("crevaEmails")) || [];
-      emails.push(email);
-      localStorage.setItem("crevaEmails", JSON.stringify(emails));
-    });
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="pricing">
+  <h2>Programs & Investment</h2>
 
-    // --------------------------
-    // Export Emails to CSV
-    // --------------------------
-    exportEmailsBtn.addEventListener("click", () => {
-      let emails = JSON.parse(localStorage.getItem("crevaEmails")) || [];
-      if (emails.length === 0) { alert("No emails collected yet."); return; }
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Start  your  tech  journey today </h3>
+      <ul>
+        <li>Beginner tech foundation</li>
+        <li>Weekly live classes</li>
+        <li>Community support</li>
+      </ul>
+      <a href="#waitlist" class="btn primary">Apply Now</a>
+    </div>
 
-      let csvContent = "data:text/csv;charset=utf-8,Email List\n" + emails.join("\n");
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", "creva_waitlist.csv");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
-  </script>
-
-</body>
-</html>
+    <div class="price-ca
